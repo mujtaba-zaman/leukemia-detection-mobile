@@ -41,6 +41,10 @@ export const BACKEND_URL = normalizeBackendUrl(process.env.EXPO_PUBLIC_BACKEND_U
  */
 export function rewriteBackendHost(url: string): string {
   if (!url || !BACKEND_URL) return url
+  // Records saved from the web dev-proxy store bare relative paths ("/outputs/x.jpg").
+  if (url.startsWith('/uploads') || url.startsWith('/outputs')) {
+    return `${BACKEND_URL}${url}`
+  }
   try {
     const u = new URL(url)
     const isBackendPath = u.pathname.startsWith('/uploads') || u.pathname.startsWith('/outputs')
